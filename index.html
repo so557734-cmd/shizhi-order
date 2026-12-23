@@ -3,59 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>石之味採購</title>
+<title>石之味 採購訂貨通</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="石之味採購">
+<meta name="apple-mobile-web-app-title" content="採購訂貨通">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+  /* 在 LINE 裡打開：自動改用手機的瀏覽器（Safari / Chrome）打開，才能加到主畫面 */
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (/\bLine\//i.test(ua) && location.search.indexOf('openExternalBrowser') < 0) {
+      location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1');
+    }
+  })();
+</script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { background: #FBF7F2; color: #2B1A17; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
   body.app { background: #ffffff; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); display: flex; flex-direction: column; }
   body.app iframe { flex: 1; width: 100%; border: 0; display: block; }
-  .page { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .wrap { width: 100%; max-width: 420px; text-align: center; }
-  .logo { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 8px 24px rgba(120, 33, 49, .18); }
-  h1 { font-size: 26px; margin: 18px 0 4px; letter-spacing: 2px; }
-  .sub { color: #6b5b55; margin: 0 0 24px; font-size: 15px; }
-  .go { display: block; background: #782131; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700; padding: 16px; border-radius: 14px; }
-  .how { margin-top: 28px; text-align: left; background: #fff; border: 1px solid #eadfd6; border-radius: 14px; padding: 16px 18px; font-size: 15px; line-height: 1.7; }
-  .how h2 { font-size: 16px; margin: 0 0 6px; color: #782131; }
-  .how ol { margin: 0 0 10px; padding-left: 20px; }
-  .how p { margin: 0; color: #6b5b55; font-size: 13.5px; }
+  .page { min-height: 100%; display: flex; justify-content: center; padding: 22px 18px 32px; }
+  .wrap { width: 100%; max-width: 440px; }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 6px 16px rgba(120, 33, 49, .18); flex: none; }
+  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: 1px; }
+  .sub { color: #6b5b55; margin: 0; font-size: 14px; }
+  .card { background: #fff; border: 1px solid #eadfd6; border-radius: 18px; padding: 18px; box-shadow: 0 4px 14px rgba(43, 26, 23, .05); }
+  .card h2 { font-size: 20px; margin: 0 0 4px; color: #782131; }
+  .card .lead { margin: 0 0 14px; color: #6b5b55; font-size: 14.5px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px dashed #eadfd6; }
+  .step:first-of-type { border-top: 0; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #782131; color: #fff; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .txt { font-size: 17px; line-height: 1.5; padding-top: 4px; }
+  .txt b { color: #782131; }
+  .ic { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #F1ECE7; margin: 0 2px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+  .tabs button { flex: 1; font: inherit; font-size: 15px; font-weight: 700; padding: 9px; border-radius: 999px; border: 1.5px solid #eadfd6; background: #fff; color: #6b5b55; }
+  .tabs button.on { background: #782131; border-color: #782131; color: #fff; }
+  .install { display: none; width: 100%; font: inherit; font-size: 18px; font-weight: 800; padding: 15px; border: 0; border-radius: 14px; background: #782131; color: #fff; margin-bottom: 8px; }
+  .done { font-size: 14px; color: #6b5b55; background: #F6F1EC; border-radius: 12px; padding: 12px 14px; margin-top: 12px; line-height: 1.6; }
+  .go { display: block; text-align: center; margin-top: 16px; color: #782131; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 14px; border: 1.5px solid #782131; background: #fff; }
+  .hide { display: none !important; }
 </style>
 </head>
 <body>
 <div class="page" id="page">
 <main class="wrap">
-  <img class="logo" src="icon-512.png" alt="石之味採購">
-  <h1>石之味採購</h1>
-  <p class="sub">門市叫貨、拍出貨單、退換貨</p>
-  <a class="go" id="go" href="#">進入採購系統</a>
-  <section class="how" aria-label="把採購系統加到手機主畫面">
-    <h2>📱 把它放到手機桌面</h2>
-    <ol>
-      <li><b>iPhone</b>：用 Safari 打開這一頁 → 按下方「分享」→「加入主畫面」</li>
-      <li><b>Android</b>：用 Chrome 打開這一頁 → 按右上「⋮」→「加到主畫面」</li>
-    </ol>
-    <p>加好之後，從桌面的「石之味採購」圖示點進去，就會全螢幕打開採購系統。在 LINE 裡打開的話，請先按右上角，改用 Safari 或 Chrome 開。</p>
+  <div class="head">
+    <img class="logo" src="icon-512.png" alt="">
+    <div><h1>石之味 採購訂貨通</h1><p class="sub">門市叫貨、拍出貨單、退換貨</p></div>
+  </div>
+
+  <section class="card" aria-label="把採購訂貨通加到手機主畫面">
+    <h2>📱 App 在手，輕鬆下單</h2>
+    <p class="lead">加到手機主畫面，之後點圖示就能直接叫貨，不用再找連結。</p>
+    <button class="install" id="installBtn" type="button">＋ 一鍵加到主畫面</button>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tIos" class="on">iPhone</button>
+      <button type="button" id="tAnd">Android</button>
+    </div>
+    <div id="sIos">
+      <div class="step"><div class="num">1</div><div class="txt">用 <b>Safari</b> 打開這一頁</div></div>
+      <div class="step"><div class="num">2</div><div class="txt">按畫面下方的「分享」
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span></div></div>
+      <div class="step"><div class="num">3</div><div class="txt">往下滑，選「<b>加入主畫面</b>」
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1A17" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></div></div>
+      <div class="step"><div class="num">4</div><div class="txt">右上角按「<b>加入</b>」就完成了</div></div>
+    </div>
+    <div id="sAnd" class="hide">
+      <div class="step"><div class="num">1</div><div class="txt">用 <b>Chrome</b> 打開這一頁</div></div>
+      <div class="step"><div class="num">2</div><div class="txt">按右上角的
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1A17"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div></div>
+      <div class="step"><div class="num">3</div><div class="txt">選「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」</div></div>
+      <div class="step"><div class="num">4</div><div class="txt">按「<b>新增</b>」就完成了</div></div>
+    </div>
+    <div class="done">完成後，手機桌面會出現「<b>採購訂貨通</b>」圖示，點進去就是全螢幕的叫貨系統。</div>
   </section>
+
+  <a class="go" id="go" href="#">先直接進入系統 →</a>
 </main>
 </div>
 <script>
   /* 採購系統的網址：系統換網址時只要改這一行（embed=1 讓系統知道是全螢幕打開） */
   var APP_URL = 'https://script.google.com/macros/s/AKfycbycVJsRpKjRIsRNjEl4o4fJE72EBlDKV6SvEOUiORb61kDM9pKF_OzeQgjLTrLAdHLM5A/exec?embed=1';
   /* 從手機桌面圖示打開：直接把系統包在這一頁裡全螢幕打開（沒有瀏覽器的網址列和工具列） */
-  function openApp() { document.getElementById('page').style.display = 'none'; document.body.className = 'app'; var f = document.createElement('iframe'); f.src = APP_URL; f.title = '石之味採購'; f.setAttribute('allow', 'camera; clipboard-write; clipboard-read'); document.body.appendChild(f); }
+  function openApp() { document.getElementById('page').style.display = 'none'; document.body.className = 'app'; var f = document.createElement('iframe'); f.src = APP_URL; f.title = '石之味 採購訂貨通'; f.setAttribute('allow', 'camera; clipboard-write; clipboard-read'); document.body.appendChild(f); }
   var fromHome = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   if (fromHome && location.search.indexOf('stay') < 0) openApp();
   document.getElementById('go').onclick = function (e) { e.preventDefault(); openApp(); };
+
+  /* 教學：依手機自動切到 iPhone 或 Android */
+  function show(os) {
+    document.getElementById('sIos').classList.toggle('hide', os !== 'ios');
+    document.getElementById('sAnd').classList.toggle('hide', os !== 'and');
+    document.getElementById('tIos').classList.toggle('on', os === 'ios');
+    document.getElementById('tAnd').classList.toggle('on', os === 'and');
+  }
+  document.getElementById('tIos').onclick = function () { show('ios'); };
+  document.getElementById('tAnd').onclick = function () { show('and'); };
+  if (/Android/i.test(navigator.userAgent || '')) show('and');
+
+  /* Android Chrome：可以直接跳出「安裝」視窗 */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    document.getElementById('installBtn').style.display = 'block';
+  });
+  document.getElementById('installBtn').onclick = function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; document.getElementById('installBtn').style.display = 'none'; });
+  };
 </script>
 </body>
 </html>

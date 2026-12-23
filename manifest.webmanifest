@@ -1,6 +1,6 @@
 {
-  "name": "石之味採購",
-  "short_name": "石之味採購",
+  "name": "石之味 採購訂貨通",
+  "short_name": "採購訂貨通",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

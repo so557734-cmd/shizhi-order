@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>石之味採購（測試）</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="採購測試">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #ffffff; }
+  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; display: flex; flex-direction: column; font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; }
+  #how { display: none; padding: 24px; text-align: center; color: #2B1A17; }
+  #how img { width: 120px; height: 120px; border-radius: 28px; }
+  #how a { display: block; margin-top: 16px; background: #782131; color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<!-- 測試版：把採購系統包在這一頁裡全螢幕打開（從桌面圖示打開時沒有瀏覽器工具列） -->
+<div id="how">
+  <img src="icon-512.png" alt="石之味採購">
+  <h2>石之味採購（App 測試版）</h2>
+  <p>請先把這一頁加到手機桌面：<br>iPhone：Safari 下方「分享」→「加入主畫面」<br>Android：Chrome 右上「⋮」→「加到主畫面」</p>
+  <p>加好後，從桌面的「採購測試」圖示打開。</p>
+  <a id="go" href="#">先在這裡直接試用</a>
+</div>
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxWbQw9_EaBu1L7R9UljKUpHuT9_vkfg06Ers3HWDH262fFHsa_ZHS6AVuBaNycNWryFQ/exec?embed=1';
+  var fromHome = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  function openApp() { document.getElementById('how').style.display = 'none'; var f = document.createElement('iframe'); f.src = APP_URL; f.title = '石之味採購'; f.setAttribute('allow', 'camera; clipboard-write; clipboard-read'); document.body.appendChild(f); }
+  if (fromHome) openApp(); else { document.getElementById('how').style.display = 'block'; document.getElementById('go').onclick = function (e) { e.preventDefault(); openApp(); }; }
+</script>
+</body>
+</html>

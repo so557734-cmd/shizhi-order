@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>石之味採購</title>
-<meta name="theme-color" content="#782131">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="石之味採購">
@@ -13,22 +13,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>
-  /* 採購系統的網址：系統換網址時只要改這一行 */
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbycVJsRpKjRIsRNjEl4o4fJE72EBlDKV6SvEOUiORb61kDM9pKF_OzeQgjLTrLAdHLM5A/exec';
-  /* 從手機主畫面打開時，直接跳進採購系統 */
-  var fromHome = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (fromHome && location.search.indexOf('stay') < 0) location.replace(APP_URL);
-</script>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: #FBF7F2; color: #2B1A17; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #FBF7F2; color: #2B1A17; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  body.app { background: #ffffff; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); display: flex; flex-direction: column; }
+  body.app iframe { flex: 1; width: 100%; border: 0; display: block; }
+  .page { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
   .wrap { width: 100%; max-width: 420px; text-align: center; }
   .logo { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 8px 24px rgba(120, 33, 49, .18); }
   h1 { font-size: 26px; margin: 18px 0 4px; letter-spacing: 2px; }
   .sub { color: #6b5b55; margin: 0 0 24px; font-size: 15px; }
   .go { display: block; background: #782131; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700; padding: 16px; border-radius: 14px; }
-  .go:active { background: #5a1825; }
   .how { margin-top: 28px; text-align: left; background: #fff; border: 1px solid #eadfd6; border-radius: 14px; padding: 16px 18px; font-size: 15px; line-height: 1.7; }
   .how h2 { font-size: 16px; margin: 0 0 6px; color: #782131; }
   .how ol { margin: 0 0 10px; padding-left: 20px; }
@@ -36,6 +32,7 @@
 </style>
 </head>
 <body>
+<div class="page" id="page">
 <main class="wrap">
   <img class="logo" src="icon-512.png" alt="石之味採購">
   <h1>石之味採購</h1>
@@ -47,9 +44,18 @@
       <li><b>iPhone</b>：用 Safari 打開這一頁 → 按下方「分享」→「加入主畫面」</li>
       <li><b>Android</b>：用 Chrome 打開這一頁 → 按右上「⋮」→「加到主畫面」</li>
     </ol>
-    <p>加好之後，從桌面的「石之味採購」圖示點進去，就會直接打開採購系統。在 LINE 裡打開的話，請先按右上角，改用 Safari 或 Chrome 開。</p>
+    <p>加好之後，從桌面的「石之味採購」圖示點進去，就會全螢幕打開採購系統。在 LINE 裡打開的話，請先按右上角，改用 Safari 或 Chrome 開。</p>
   </section>
 </main>
-<script>document.getElementById('go').href = APP_URL;</script>
+</div>
+<script>
+  /* 採購系統的網址：系統換網址時只要改這一行（embed=1 讓系統知道是全螢幕打開） */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbycVJsRpKjRIsRNjEl4o4fJE72EBlDKV6SvEOUiORb61kDM9pKF_OzeQgjLTrLAdHLM5A/exec?embed=1';
+  /* 從手機桌面圖示打開：直接把系統包在這一頁裡全螢幕打開（沒有瀏覽器的網址列和工具列） */
+  function openApp() { document.getElementById('page').style.display = 'none'; document.body.className = 'app'; var f = document.createElement('iframe'); f.src = APP_URL; f.title = '石之味採購'; f.setAttribute('allow', 'camera; clipboard-write; clipboard-read'); document.body.appendChild(f); }
+  var fromHome = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (fromHome && location.search.indexOf('stay') < 0) openApp();
+  document.getElementById('go').onclick = function (e) { e.preventDefault(); openApp(); };
+</script>
 </body>
 </html>
